@@ -1,0 +1,263 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blessy Baiju | Portfolio</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .panel-transition {
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .coverflow-stage {
+            perspective: 1200px;
+        }
+
+        .coverflow-card {
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            transform-style: preserve-3d;
+            background-color: rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.05);
+            filter: blur(4px) grayscale(30%);
+            opacity: 0.4;
+            transform: scale(0.85) translateZ(-100px);
+        }
+
+            .coverflow-card.active-slide {
+                background-color: rgba(0, 0, 0, 0.25);
+                border-color: rgba(255, 255, 255, 0.2);
+                filter: blur(0px) grayscale(0%);
+                opacity: 1;
+                transform: scale(1.05) translateZ(50px);
+            }
+    </style>
+</head>
+<body class="bg-black text-white font-sans overflow-hidden h-screen w-screen relative m-0 p-0 selection:bg-white selection:text-black">
+
+    <div class="absolute inset-0 z-0 bg-cover bg-[left_20%_center] md:bg-[left_10%_center] opacity-80 mix-blend-luminosity pointer-events-none"
+         style="background-image: url('/images/bb.png');">
+    </div>
+
+    <div class="absolute inset-0 z-10 bg-gradient-to-r from-black/40 via-black/10 to-black/60"></div>
+    <div class="absolute inset-0 z-10 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+
+    <div class="relative w-full h-full z-20 flex flex-col justify-between">
+
+        <nav class="w-full px-8 py-6 flex justify-between items-center bg-gradient-to-b from-black/80 to-transparent">
+            <div class="text-white font-black text-3xl tracking-tighter uppercase cursor-pointer select-none">
+                <span class="text-[9px] block tracking-widest text-zinc-400 font-bold -mt-1.5 pl-0.5">Blessy Baiju</span>
+            </div>
+
+            <div class="hidden md:flex space-x-8 text-xs text-zinc-300 font-semibold tracking-wider uppercase items-center">
+                <span class="text-white cursor-pointer tracking-widest">Home</span>
+                <a href="https://github.com/blessyb5" target="_blank" class="hover:text-white transition duration-200">GitHub</a>
+                <a href="https://linkedin.com/in/blessy-baiju29" target="_blank" class="hover:text-white transition duration-200">LinkedIn</a>
+                <span class="text-zinc-500 text-lg">|</span>
+                <span class="text-zinc-400 text-xs lowercase">blessybaiju304@gmail.com</span>
+            </div>
+        </nav>
+
+        <main class="grow flex flex-col justify-center items-start md:items-end px-8 md:px-24 pb-36 text-left md:text-right w-full md:max-w-[50%] md:ml-auto">
+            <span class="text-zinc-400 font-black tracking-widest text-xs mb-2 uppercase select-none">
+                ⚫ Entry-Level Developer
+            </span>
+
+            <h1 class="text-5xl md:text-7xl font-black tracking-tighter mb-2 text-white uppercase leading-none">
+                Blessy Baiju
+            </h1>
+            <p class="text-zinc-400 text-xs tracking-widest font-bold uppercase mb-6">
+                .Net Core, C# & SQL Server | Web Developer
+            </p>
+
+            <p class="text-zinc-300 text-xs md:text-sm mb-8 leading-relaxed max-w-sm font-medium">
+                "Hi, I'm Blessy Baiju, an entry-level Web Developer specializing in the Microsoft ecosystem. With a BCA degree and intensive training in backend technologies, I build scalable web applications and secure RESTful APIs using C#, ASP.NET Core, and SQL Server. I’m passionate about writing clean, efficient code and designing robust database architectures that power seamless user experiences."
+            </p>
+
+
+        </main>
+
+        <div class="w-full bg-transparent border-t border-zinc-900/20 backdrop-blur-sm px-8 py-5 flex gap-4 select-none z-30">
+            <div onclick="openShowcase(2)" class="flex-1 bg-black/20 hover:bg-black/40 border border-zinc-800/40 hover:border-zinc-400 rounded p-4 cursor-pointer transition transform hover:-translate-y-1 duration-300 flex flex-col justify-between group">
+                <div>
+                    <h4 class="text-[10px] font-black tracking-widest text-zinc-500 group-hover:text-white uppercase transition">01 / Overview</h4>
+                    <p class="text-xs font-bold text-zinc-300 mt-1">BCA & Professional Background</p>
+                </div>
+            </div>
+
+            <div onclick="openShowcase(1)" class="flex-1 bg-black/20 hover:bg-black/40 border border-zinc-800/40 hover:border-zinc-400 rounded p-4 cursor-pointer transition transform hover:-translate-y-1 duration-300 flex flex-col justify-between group">
+                <div>
+                    <h4 class="text-[10px] font-black tracking-widest text-zinc-500 group-hover:text-white uppercase transition">02 / Languages</h4>
+                    <p class="text-xs font-bold text-zinc-300 mt-1">C#, SQL (T-SQL), HTML5, CSS3</p>
+                </div>
+            </div>
+
+            <div onclick="openShowcase(0)" class="flex-1 bg-black/20 hover:bg-black/40 border border-zinc-800/40 hover:border-zinc-400 rounded p-4 cursor-pointer transition transform hover:-translate-y-1 duration-300 flex flex-col justify-between group">
+                <div>
+                    <h4 class="text-[10px] font-black tracking-widest text-zinc-500 group-hover:text-white uppercase transition">03 / Projects</h4>
+                    <p class="text-xs font-bold text-zinc-300 mt-1">POLK E-Commerce & Zent API</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="full-showcase" class="panel-transition fixed inset-0 bg-black/15 backdrop-blur-md z-50 transform translate-y-full opacity-0 pointer-events-none flex flex-col justify-between">
+
+        <div class="px-8 md:px-16 pt-8 pb-4 flex justify-between items-center border-b border-white/5 bg-transparent">
+            <div>
+                <span class="text-[10px] font-black text-zinc-400 tracking-widest uppercase">SWIPE OR SCROLL SIDEWAYS</span>
+                <h2 id="showcase-category" class="text-xl font-black tracking-widest text-white uppercase"> CATALOG</h2>
+            </div>
+            <button onclick="closeShowcase()" class="bg-white text-black hover:bg-zinc-200 px-5 py-2 font-black text-xs uppercase transition tracking-wider rounded-sm shadow-md">
+                ✕ Close Menu
+            </button>
+        </div>
+
+        <div class="coverflow-stage grow w-full flex items-center justify-center overflow-hidden">
+            <div id="swipe-container" class="no-scrollbar flex gap-8 md:gap-16 overflow-x-auto px-[35vw] md:px-[40vw] py-12 items-center w-full scroll-smooth snap-x snap-mandatory h-full">
+
+                <div id="slide-3" data-index="3" class="coverflow-card min-w-[75vw] md:min-w-[38vw] snap-center backdrop-blur-lg border rounded-lg p-8 shadow-2xl flex flex-col justify-between h-[52vh]">
+                    <div>
+                        <span class="text-[10px] font-bold text-zinc-400 uppercase tracking-widest">01 / CREATOR PROFILE</span>
+                        <h3 class="text-2xl md:text-3xl font-black mt-2 tracking-tight text-white uppercase">Blessy Baiju</h3>
+                        <p class="text-xs md:text-sm leading-relaxed text-zinc-300 mt-4 font-medium">
+                            My passion for web development began during my BCA studies at MG University, where I fell in love with how data moves behind the scenes. To fast-track my skills, I completed intensive training at Luminar Technolab, focusing heavily on application logic and the Microsoft ecosystem.  As a results-driven developer, I specialize in building scalable web apps and secure RESTful APIs using C#, ASP.NET Core, and SQL Server. Whether designing schemas with EF Core or optimizing speeds with ADO.NET Stored Procedures, I focus on writing clean, efficient code. I also have hands-on experience with frontend frameworks like Angular. Fluent in English and Malayalam, I love solving logic puzzles and am always ready to collaborate and adapt to new tech stacks.
+                        </p>
+                    </div>
+                </div>
+
+                <div id="slide-2" data-index="2" class="coverflow-card min-w-[75vw] md:min-w-[38vw] snap-center backdrop-blur-lg border rounded-lg p-8 shadow-2xl flex flex-col justify-between h-[52vh]">
+                    <div>
+                        <span class="text-[10px] font-bold text-zinc-400 uppercase tracking-widest">02 / QUALIFICATION</span>
+                        <h3 class="text-2xl md:text-3xl font-black mt-2 tracking-tight text-white uppercase">Qualifications</h3>
+                        <p class="text-xs md:text-sm text-zinc-300 mt-4 leading-relaxed font-medium">
+                            My educational background is rooted in a Bachelor of Computer Application (BCA) degree from MG University. This academic foundation complements my technical linguistic toolkit, where I work with development languages like C#, SQL (T-SQL), HTML5, and CSS3 to engineer reliable web applications. To ensure seamless team collaboration, I communicate fluently in both English and Malayalam, which helps me maintain clear code documentation and work effectively in fast-paced developer environments."
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+
+                        <span class="text-[9px] font-bold bg-white/10 px-3 py-1.5 rounded text-zinc-300">ASP.NET Core</span>
+                        <span class="text-[9px] font-bold bg-white/10 px-3 py-1.5 rounded text-zinc-300">C#</span>
+                        <span class="text-[9px] font-bold bg-white/10 px-3 py-1.5 rounded text-zinc-300">SQL Server (T-SQL)</span>
+                        <span class="text-[9px] font-bold bg-white/10 px-3 py-1.5 rounded text-zinc-300">.Net MVC</span>
+                        <span class="text-[9px] font-bold bg-white/10 px-3 py-1.5 rounded text-zinc-300">Entity Framework</span>
+                        <span class="text-[9px] font-bold bg-white/10 px-3 py-1.5 rounded text-zinc-300">ADO.NET</span>
+                        <span class="text-[9px] font-bold bg-white/10 px-3 py-1.5 rounded text-zinc-300">Git/GitHub</span>
+
+                    </div>
+                </div>
+
+
+
+                <div id="slide-0" data-index="0" class="coverflow-card min-w-[75vw] md:min-w-[38vw] snap-center backdrop-blur-lg border rounded-lg p-8 shadow-2xl flex flex-col justify-between h-[52vh]">
+                    <div>
+                        <span class="text-[10px] font-bold text-zinc-400 uppercase tracking-widest"> 03 / FEATURED PROJECT</span>
+                        <h3 class="text-2xl md:text-3xl font-black mt-2 tracking-tight text-white uppercase">POLK: Furniture Platform</h3>
+                        <p class="text-xs md:text-sm text-zinc-300 mt-4 leading-relaxed font-medium">
+                            Quick Pitch: A full-stack solution designed to handle inventory, user authentication, and sales operations seamlessly.  Core Features Built:Architected a relational database schema using Entity Framework Core to connect inventory, users, and order tracking.  Implemented secure user authentication and role-based access control via Identity Framework.  Created a dynamic administrative dashboard for real-time inventory management.
+                        </p>
+                    </div>
+                    <div class="flex gap-2">
+                        <span class="text-[9px] font-bold bg-white/10 px-3 py-1.5 rounded text-zinc-300">ASP.NET MVC</span>
+                        <span class="text-[9px] font-bold bg-white/10 px-3 py-1.5 rounded text-zinc-300">EF Core</span>
+                        <span class="text-[9px] font-bold bg-white/10 px-3 py-1.5 rounded text-zinc-300">C#</span>
+                        <span class="text-[9px] font-bold bg-white/10 px-3 py-1.5 rounded text-zinc-300">SQL Server</span>
+                        <span class="text-[9px] font-bold bg-white/10 px-3 py-1.5 rounded text-zinc-300">Identity Framework</span>
+                    </div>
+                </div>
+
+                <div id="slide-1" data-index="1" class="coverflow-card min-w-[75vw] md:min-w-[38vw] snap-center backdrop-blur-lg border rounded-lg p-8 shadow-2xl flex flex-col justify-between h-[52vh]">
+                    <div>
+                        <span class="text-[10px] font-bold text-zinc-400 uppercase tracking-widest"> 04 / FEATURED PROJECT</span>
+                        <h3 class="text-2xl md:text-3xl font-black mt-2 tracking-tight text-white uppercase">Zent: Finance API</h3>
+                        <p class="text-xs md:text-sm text-zinc-300 mt-4 leading-relaxed font-medium">
+                            Quick Pitch: A backend-focused RESTful API built to handle secure transaction histories and complex financial logic.  Core Features Built:Engineered ACID-compliant logic to guarantee reliable and secure balance updates during transaction entries.  Optimized database response times by leveraging ADO.NET and SQL Server Stored Procedures.  Developed secure API endpoints for authentication and history retrieval.
+                        </p>
+                    </div>
+                    <div class="flex gap-2">
+                        <span class="text-[9px] font-bold bg-white/10 px-3 py-1.5 rounded text-zinc-300">ASP.NET Core Web API</span>
+                        <span class="text-[9px] font-bold bg-white/10 px-3 py-1.5 rounded text-zinc-300">C#</span>
+                        <span class="text-[9px] font-bold bg-white/10 px-3 py-1.5 rounded text-zinc-300">SQL Server</span>
+                        <span class="text-[9px] font-bold bg-white/10 px-3 py-1.5 rounded text-zinc-300">ADO.NET</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="w-full px-16 py-5 border-t border-white/5 bg-transparent text-center text-[10px] font-bold text-zinc-500 uppercase tracking-widest select-none">
+            Use Left / Right arrow keys or trackpad to change view focus
+        </div>
+    </div>
+
+    <script>
+        const showcase = document.getElementById('full-showcase');
+        const container = document.getElementById('swipe-container');
+        const catTitle = document.getElementById('showcase-category');
+        const cards = document.querySelectorAll('.coverflow-card');
+
+        const headers = [
+            "PRODUCTION CATALOG / PROJECTS (01)",
+            "PRODUCTION CATALOG / PROJECTS (02)",
+            "SPECIFICATIONS / TECH LANGUAGES",
+            "BIOGRAPHY / CREATOR PROFILE"
+        ];
+
+        const observerOptions = {
+            root: container,
+            threshold: 0.6,
+            rootMargin: "0px -20% 0px -20%"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active-slide');
+                    const idx = entry.target.getAttribute('data-index');
+                    catTitle.innerText = headers[idx];
+                } else {
+                    entry.target.classList.remove('active-slide');
+                }
+            });
+        }, observerOptions);
+
+        cards.forEach(card => observer.observe(card));
+
+        function openShowcase(slideIndex) {
+            showcase.classList.remove('translate-y-full', 'opacity-0', 'pointer-events-none');
+            showcase.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+
+            setTimeout(() => {
+                const targetSlide = document.getElementById(`slide-${slideIndex}`);
+                if (targetSlide) {
+                    container.scrollTo({
+                        left: targetSlide.offsetLeft - (container.offsetWidth / 2) + (targetSlide.offsetWidth / 2),
+                        behavior: 'smooth'
+                    });
+                }
+            }, 80);
+        }
+
+        function closeShowcase() {
+            showcase.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+            showcase.classList.add('translate-y-full', 'opacity-0', 'pointer-events-none');
+        }
+    </script>
+</body>
+</html>
